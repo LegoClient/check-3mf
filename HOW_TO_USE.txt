@@ -1,0 +1,187 @@
+================================================================
+  Bambu Lab 3MF Checker & Auto-Fixer  -  HOW TO USE
+================================================================
+
+
+----------------------------------------------------------------
+  QUICKSTART (easiest way)
+----------------------------------------------------------------
+
+IMPORTANT: The script needs a .3mf file to check. Running it
+on its own (e.g. just typing "python check_3mf.py") will only
+show the usage message — you must give it a file every time.
+
+Step by step:
+
+1. Open TWO Windows Explorer windows side by side:
+      Left window:   the folder where check_3mf.py is saved
+      Right window:  wherever your .3mf file is
+
+2. Click and hold your .3mf file in the right window.
+
+3. Drag it across and DROP it directly onto check_3mf.py
+   in the left window.
+
+4. A black terminal window will open and show the results.
+
+5. Read the output, then press Enter to close.
+
+That's it. A fixed copy of your file will be saved automatically
+in the same folder as your original, named:
+      yourfile_fixed.3mf
+
+TIP: You cannot just double-click check_3mf.py — it will open
+and immediately close because no file was given to it.
+
+
+----------------------------------------------------------------
+  WHAT THE OUTPUT MEANS
+----------------------------------------------------------------
+
+PRINT PROFILE SUMMARY
+  Shows the nozzle size, filament type, and profile name
+  that were detected inside the file.
+
+ISSUES FOUND
+  Each issue shows:
+    - What the problem is
+    - Current value (in yellow)
+    - Recommended value (in green)
+  Issues that can be auto-fixed will be fixed automatically.
+  Issues that need manual attention (e.g. seam position,
+  shell layer counts) are listed so you know to change them
+  in Bambu Studio before slicing.
+
+AUTO-FIXES APPLIED
+  Shows every setting that was changed in the fixed file,
+  with the before and after values.
+  The fixed file is saved as:  yourfile_fixed.3mf
+
+SETTINGS THAT LOOK GOOD
+  Settings that were checked and passed. Good to know!
+
+SUMMARY
+  Total issues found, how many were auto-fixed, and how many
+  still need your manual attention in Bambu Studio.
+
+
+----------------------------------------------------------------
+  RUNNING FROM THE TERMINAL (alternative method)
+----------------------------------------------------------------
+
+Step 1 — navigate into the script folder (do this first!):
+
+  cd "C:\path\to\check-3mf"
+
+  You only need to do this once per terminal session.
+  If you skip this step Python will say "No such file or directory".
+
+Step 2 — run the script with your .3mf file:
+
+  python check_3mf.py "C:\path\to\yourfile.3mf"
+
+Example:
+  python check_3mf.py "C:\Users\YourName\Downloads\my_print.3mf"
+
+EASY WAY to enter the file path:
+  1. Type:   python check_3mf.py
+             (add a space at the end, do NOT press Enter yet)
+  2. Drag your .3mf file from Explorer into the terminal —
+     it pastes the full path automatically.
+  3. Now press Enter.
+
+
+----------------------------------------------------------------
+  WHAT GETS AUTO-FIXED  (saved to _fixed.3mf)
+----------------------------------------------------------------
+
+  Setting                  Fixed value
+  -----------------------  -----------------------------------
+  Nozzle temp (PLA)        210 degrees C
+  Nozzle temp (PETG)       240 degrees C
+  Infill pattern           Gyroid
+  Infill density           25% (if below 25%)
+  Wall loops               4 (if below 4)
+  Top surface speed        80mm/s for 0.4mm / 60mm/s for 0.2mm
+  Prime tower              OFF
+  Initial layer height     0.2mm (if below 0.15mm)
+  Brim width               8mm (if below 5mm)
+  Brim type                outer_only (if brim was disabled)
+  Outer wall speed         100mm/s for 0.4mm / 80mm/s for 0.2mm
+  Bridge speed             50mm/s (if over 50mm/s)
+  Elephant foot comp.      0.15mm (if set to 0)
+
+
+----------------------------------------------------------------
+  WHAT YOU NEED TO FIX MANUALLY IN BAMBU STUDIO
+----------------------------------------------------------------
+
+These issues are flagged but cannot be auto-fixed by the script
+because they depend on your model or intent:
+
+  - Seam position          Change to "Aligned" or "Back"
+  - Top shell layers       Set to 5 or more
+  - Bottom shell layers    Set to 4 or more
+  - Top surface pattern    Change to "Monotonic" or "Monotonic Line"
+  - Inner wall speed       Lower to 200mm/s or below
+  - Initial layer speed    Lower to 50mm/s or below
+  - Spiral vase mode       Turn off if not intentional
+  - PETG on 0.2mm nozzle   Not recommended, switch to 0.4mm
+  - Brim on small prints   Add a brim if the base footprint is small
+
+
+----------------------------------------------------------------
+  NOZZLE-SPECIFIC RULES
+----------------------------------------------------------------
+
+  0.2mm nozzle:
+    Max outer wall speed   80mm/s
+    Max top surface speed  60mm/s
+    Max PLA temp           215 degrees C
+    PETG                   NOT recommended
+    Max layer height       0.18mm
+
+  0.4mm nozzle:
+    Max outer wall speed   100mm/s
+    Max top surface speed  80mm/s
+    Max PLA temp           220 degrees C
+    Max PETG temp          245 degrees C
+    Max layer height       0.30mm
+
+
+----------------------------------------------------------------
+  TROUBLESHOOTING
+----------------------------------------------------------------
+
+"No print settings found inside the 3MF archive"
+  The file may have been exported without embedded settings.
+  Re-export from Bambu Studio using  File > Export > Export 3MF.
+
+"Not a valid ZIP/3MF file"
+  The file is corrupted or not a real .3mf file.
+  Try re-exporting from Bambu Studio.
+
+Script shows "Usage: drag a .3mf file..." and exits
+  You ran the script without giving it a file. This is the most
+  common mistake. You MUST provide a .3mf file every time —
+  either by drag-and-drop in Explorer, or by including the
+  file path after the script name in the terminal.
+  See the two sections above for the correct steps.
+
+Window closes immediately without showing anything
+  Same cause as above — no file was given. Use drag-and-drop
+  in Explorer or run from the terminal with the file path.
+
+Colours not showing correctly
+  The script uses ANSI colours. They work in Windows Terminal
+  and PowerShell 7+. In the old cmd.exe window they may show
+  as plain text, which is still readable.
+
+Script says "File not found"
+  Make sure the .3mf file path has no special characters and
+  that the file actually exists at that location.
+
+
+================================================================
+  Place check_3mf.py and Check 3MF.bat in the same folder.
+================================================================
