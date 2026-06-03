@@ -1,4 +1,5 @@
-# check-3mf
+# [OUTDATED] check-3mf
+ONLY CHECKS PLA BASIC AND TRANSLUSSION
 
 A Python script that checks **Bambu Lab `.3mf` print settings files** for common mistakes, flags issues with clear before/after values, and optionally auto-fixes them — saving a corrected `_fixed.3mf` alongside the original.
 
